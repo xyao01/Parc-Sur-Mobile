@@ -14,7 +14,6 @@ class Features {
     this.requesterProblem = true,
     this.missionRating = false,
     this.driverRecordReport = false,
-    this.missionExpenses = false,
     this.fuelEntry = true,
   });
 
@@ -30,7 +29,6 @@ class Features {
         requesterProblem = true,
         missionRating = true,
         driverRecordReport = true,
-        missionExpenses = true,
         fuelEntry = true;
 
   /// Mob-C02…C04: answer to a request (no answer step in the database).
@@ -62,9 +60,6 @@ class Features {
 
   /// Profile: driver's « Signaler une erreur à mon gestionnaire » (no reporting call yet).
   final bool driverRecordReport;
-
-  /// Mob-C10 « Dépenses engagées » (l2-mis-02): table depense closed to drivers.
-  final bool missionExpenses;
 
   /// Mob-C13 « Ajouter un plein » (`saisir_plein_chauffeur`, 20261116100000_plein_chauffeur).
   final bool fuelEntry;

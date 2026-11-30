@@ -68,7 +68,7 @@ void main() {
     expectMaintenance('Photos');
   });
 
-  testWidgets('expenses at closure (C10, l2-mis-02)', (tester) async {
+  testWidgets('no expenses row at closure (C10, removed on 30/11/2026)', (tester) async {
     await pumpApp(
       tester,
       location: '/missions/m-142/cloture',
@@ -76,8 +76,8 @@ void main() {
       features: production,
       missions: FakeMissionsGateway(rows: inProgressRows(duringMission)),
     );
-    await tapText(tester, 'Dépenses engagées (carburant, péage…)');
-    expectMaintenance('Dépenses de la mission');
+    expect(find.text('Clôturer la demande'), findsOneWidget);
+    expect(find.text('Dépenses engagées (carburant, péage…)'), findsNothing);
   });
 
   testWidgets('« Ajouter un plein » (C13) is live in production', (tester) async {

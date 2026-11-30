@@ -53,14 +53,18 @@ class DriverHomeScreen extends ConsumerWidget {
       ];
     } else {
       content = [
-        Row(
-          children: [
-            Expanded(child: _Stat(valueKey: const Key('home.stat.today'), value: todays.length, label: "Mission aujourd'hui", color: ParcColors.primary)),
-            const SizedBox(width: 10),
-            Expanded(child: _Stat(valueKey: const Key('home.stat.new'), value: pending.length, label: 'Nouvelle demande', color: ParcColors.pendingText)),
-            const SizedBox(width: 10),
-            Expanded(child: _Stat(valueKey: const Key('home.stat.upcoming'), value: upcoming.length, label: 'À venir', color: ParcColors.text)),
-          ],
+        // « À venir » fits on one line, the other labels on two: the cards stretch to one height.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _Stat(valueKey: const Key('home.stat.today'), value: todays.length, label: "Mission aujourd'hui", color: ParcColors.primary)),
+              const SizedBox(width: 10),
+              Expanded(child: _Stat(valueKey: const Key('home.stat.new'), value: pending.length, label: 'Nouvelle demande', color: ParcColors.pendingText)),
+              const SizedBox(width: 10),
+              Expanded(child: _Stat(valueKey: const Key('home.stat.upcoming'), value: upcoming.length, label: 'À venir', color: ParcColors.text)),
+            ],
+          ),
         ),
         if (pending.isNotEmpty) ...[
           const SizedBox(height: 18),
@@ -334,6 +338,7 @@ class _Stat extends StatelessWidget {
         border: Border.all(color: ParcColors.divider),
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text('$value', key: valueKey, style: parcText(24, weight: 800, color: color)),
           Text(label, textAlign: TextAlign.center, style: parcText(12, weight: 600, color: ParcColors.textMuted)),

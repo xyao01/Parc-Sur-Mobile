@@ -78,6 +78,16 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('home.stat.upcoming'))).data, '2');
     });
 
+    testWidgets('the three counters share one height, whatever the label length', (tester) async {
+      await pumpApp(tester, location: '/missions', missions: journeyGateway());
+      double heightOf(String key) => tester
+          .getSize(find.ancestor(of: find.byKey(Key(key)), matching: find.byType(Container)).first)
+          .height;
+      final today = heightOf('home.stat.today');
+      expect(heightOf('home.stat.new'), today);
+      expect(heightOf('home.stat.upcoming'), today);
+    });
+
     testWidgets('no request awaiting an answer: no « Nouvelle demande » card', (tester) async {
       await pumpApp(tester, location: '/missions', missions: FakeMissionsGateway(rows: prototypeMissionRows(prototypeNow)));
       expect(find.text('NOUVELLE DEMANDE'), findsNothing);

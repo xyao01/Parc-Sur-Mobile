@@ -71,6 +71,23 @@ void main() {
     expect(find.text('Semaine du 2 au 8 nov.'), findsOneWidget);
   });
 
+  testWidgets('opened from an alert, the planning shows the week and day of that mission', (tester) async {
+    await pumpApp(tester, location: '/planning?mission=D-0151', missions: gateway());
+    expect(find.text('Semaine du 9 au 15 nov.'), findsOneWidget);
+    expect(find.text('MARDI 10 NOVEMBRE'), findsOneWidget);
+    expect(find.text('Korhogo'), findsOneWidget);
+  });
+
+  testWidgets('the mission may be given by its id', (tester) async {
+    await pumpApp(tester, location: '/planning?mission=m-151', missions: gateway());
+    expect(find.text('MARDI 10 NOVEMBRE'), findsOneWidget);
+  });
+
+  testWidgets('an unknown mission keeps the current week', (tester) async {
+    await pumpApp(tester, location: '/planning?mission=D-9999', missions: gateway());
+    expect(find.text('Semaine du 2 au 8 nov.'), findsOneWidget);
+  });
+
   testWidgets('a mission to prepare opens the departure preparation', (tester) async {
     await pumpApp(tester, location: '/planning', missions: gateway());
     await tapText(tester, 'Yamoussoukro');

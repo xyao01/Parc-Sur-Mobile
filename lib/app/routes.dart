@@ -26,6 +26,8 @@ abstract final class Routes {
   static const maintenance = '/maintenance';
 
   static const planning = '/planning'; // Mob-C11 Planning chauffeur
+  /// Planning opened on the week and day of a mission (its id or its number `D-0142`).
+  static String planningOf(String mission) => '/planning?mission=${Uri.encodeQueryComponent(mission)}';
   static const alerts = '/alertes'; // Mob-C12 Alertes (chauffeur et demandeur)
 
   /// Requester journey Mob-D01…D10.

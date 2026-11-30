@@ -130,7 +130,10 @@ void main() {
         );
     expect(alertRoute(alert('/mes-demandes?id=m-1', AlertAudience.requester)), '/demandes/m-1');
     expect(alertRoute(alert('/mes-demandes', AlertAudience.requester)), '/mes-demandes');
-    expect(alertRoute(alert(null, AlertAudience.driver)), '/planning');
+    // The planning opens on the mission: its number (title) or its id (link).
+    expect(alertRoute(alert(null, AlertAudience.driver)), '/planning?mission=D-0142');
+    expect(alertRoute(alert('/missions?id=m-142', AlertAudience.driver)), '/planning?mission=m-142');
+    expect(alertRoute(alert('/missions', AlertAudience.driver, 'Mission non clôturée')), '/planning');
     expect(alertRoute(alert(null, AlertAudience.driver, 'Échéance à J-30')), isNull);
     expect(alertRoute(alert('/vehicules/abc', AlertAudience.requester)), isNull);
   });

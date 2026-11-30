@@ -20,7 +20,10 @@ import 'journey_widgets.dart';
 /// Mob-C11 · Planning chauffeur (validated proposal): missions of `mes_missions_chauffeur()`
 /// by week, grouped by departure day.
 class PlanningScreen extends ConsumerStatefulWidget {
-  const PlanningScreen({super.key});
+  const PlanningScreen({super.key, this.mission});
+
+  /// Mission to show first (id or number, from an alert): its week and departure day are selected.
+  final String? mission;
 
   @override
   ConsumerState<PlanningScreen> createState() => _PlanningScreenState();
@@ -37,6 +40,21 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
 
   DateTime get _selected => _monday.add(Duration(days: _day));
 
+  /// Once the missions are loaded, jumps to the mission asked by the route (an unknown one keeps the current week).
+  bool _focused = false;
+  void _focusMission(List<Mission> missions) {
+    final wanted = widget.mission;
+    if (_focused || wanted == null || missions.isEmpty) return;
+    _focused = true;
+    for (final m in missions) {
+      if (m.id == wanted || m.number == wanted) {
+        _monday = _mondayOf(m.departure);
+        _day = m.departure.weekday - 1;
+        return;
+      }
+    }
+  }
+
   void _changeWeek(int delta) {
     setState(() {
       _monday = _monday.add(Duration(days: 7 * delta));
@@ -48,6 +66,7 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(missionsProvider);
     final missions = async.value ?? const <Mission>[];
+    _focusMission(missions);
     List<Mission> on(DateTime day) => missions.where((m) => FrenchDates.sameDay(m.departure, day)).toList();
 
     final days = [for (var i = 0; i < 7; i++) _monday.add(Duration(days: i))];

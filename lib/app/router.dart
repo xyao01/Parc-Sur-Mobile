@@ -95,7 +95,7 @@ GoRouter buildRouter(WidgetRef ref, {String initialLocation = Routes.login}) {
           GoRoute(path: ':id/plein', builder: (_, s) => FuelEntryScreen(missionId: s.pathParameters['id']!)),
         ],
       ),
-      GoRoute(path: Routes.planning, builder: (_, _) => const PlanningScreen()),
+      GoRoute(path: Routes.planning, builder: (_, s) => PlanningScreen(mission: s.uri.queryParameters['mission'])),
       GoRoute(path: Routes.alerts, builder: (_, _) => const AlertsScreen()),
       // Requester journey Mob-D01…D10.
       GoRoute(

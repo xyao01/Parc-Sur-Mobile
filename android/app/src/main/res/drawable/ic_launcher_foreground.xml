@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ParcSûr mark (lib/core/widgets/parcsur_logo.dart), scaled into the 66dp safe zone of the adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="23"
+        android:translateY="23">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M50,10 L83,23 V48 C83,68 69,81 50,90 C31,81 17,68 17,48 V23 Z" />
+        <path
+            android:fillColor="#0A3D7A"
+            android:pathData="M38,82 L47,34 L53,34 L62,82 Z" />
+        <path
+            android:strokeColor="#F08A24"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:pathData="M50,74 V79 M50,58 V64 M50,44 V48" />
+    </group>
+</vector>

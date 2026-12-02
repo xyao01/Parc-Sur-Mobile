@@ -61,8 +61,9 @@ void requestBack(BuildContext context, [String fallback = Routes.requesterHome])
 String routeForRequest(VehicleRequest r, DateTime now) => switch (r.stateAt(now)) {
       RequestState.attente || RequestState.annulee => Routes.requestDetail(r.id),
       RequestState.validee || RequestState.refusee => Routes.requestDecision(r.id),
-      RequestState.enCours => Routes.requestTracking(r.id),
-      RequestState.terminee => Routes.requestEnd(r.id),
+      RequestState.enCours => Routes.missionFollowUp(r.id, withDriver: r.withDriver),
+      // Without driver, D12 until the end check is done (then it shows the end of mission).
+      RequestState.terminee => r.withDriver ? Routes.requestEnd(r.id) : Routes.selfDriveMission(r.id),
     };
 
 String passengersLabel(int n) => '$n passager${n > 1 ? 's' : ''}';

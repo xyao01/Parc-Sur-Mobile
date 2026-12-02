@@ -44,6 +44,18 @@ abstract final class Routes {
   static String requestTracking(String id) => '/demandes/$id/suivi'; // D08
   static String requestEnd(String id) => '/demandes/$id/fin'; // D09
   static String requestRating(String id) => '/demandes/$id/evaluation'; // D10
+
+  /// Mission without driver (D12): the requester drives and does the checks with the driver screens.
+  static String selfDriveMission(String id) => '/demandes/$id/mission'; // D12
+  static String selfDrivePreparation(String id) => '/demandes/$id/mission/preparation'; // C05
+  static String selfDriveValidation(String id) => '/demandes/$id/mission/validation'; // C06
+  static String selfDriveArrival(String id) => '/demandes/$id/mission/arrivee'; // C08
+  static String selfDriveEndCheck(String id) => '/demandes/$id/mission/controle-fin'; // C09
+  static String selfDriveClosure(String id) => '/demandes/$id/mission/cloture'; // C10
+
+  /// Following a mission: D12 when the requester drives, D08 when a driver is assigned.
+  static String missionFollowUp(String id, {required bool withDriver}) =>
+      withDriver ? requestTracking(id) : selfDriveMission(id);
   static const profile = '/profil';
   static const changePassword = '/profil/mot-de-passe';
 }

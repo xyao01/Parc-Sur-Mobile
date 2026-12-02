@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/routes.dart';
 import '../../../core/clock.dart';
 import '../../../core/features.dart';
 import '../../../core/widgets/maintenance_screen.dart';
@@ -73,6 +72,7 @@ class _ValidationState extends ConsumerState<_Validation> {
       return;
     }
     final id = widget.mission.id;
+    final journey = MissionJourney.of(context);
     setState(() {
       _busy = true;
       _error = null;
@@ -88,9 +88,9 @@ class _ValidationState extends ConsumerState<_Validation> {
             points: _draft.points,
             enteredAt: ref.read(clockProvider)(),
           ));
-      ref.invalidate(missionsProvider);
+      journey.refresh(ref);
       ref.invalidate(departureDraftProvider(id));
-      if (mounted) context.go(Routes.inProgress(id));
+      if (mounted) context.go(journey.afterDeparture(id));
     } on MissionsGatewayException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
@@ -292,8 +292,8 @@ class _ValidationState extends ConsumerState<_Validation> {
         ParcPrimaryButton(
           label: "Retour à l'accueil",
           onPressed: () {
-            ref.invalidate(missionsProvider);
-            context.go(Routes.missions);
+            MissionJourney.of(context).refresh(ref);
+            context.go(MissionJourney.of(context).home);
           },
         ),
       ],

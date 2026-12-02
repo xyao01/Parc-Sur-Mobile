@@ -52,6 +52,7 @@ class SyncNotifier extends Notifier<bool> {
     }
     if (sentAny) {
       ref.invalidate(missionsProvider);
+      ref.invalidate(requesterMissionsProvider);
       ref.invalidate(myVehiclesProvider);
     }
   }

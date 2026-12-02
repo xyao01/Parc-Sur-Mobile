@@ -18,6 +18,12 @@ class SupabaseMissionsGateway implements MissionsGateway {
         return [for (final row in (result as List? ?? const [])) Map<String, dynamic>.from(row as Map)];
       });
 
+  @override
+  Future<List<Map<String, dynamic>>> myRequesterMissions() => _guard(() async {
+        final result = await _client.rpc('mes_missions_demandeur');
+        return [for (final row in (result as List? ?? const [])) Map<String, dynamic>.from(row as Map)];
+      });
+
   /// The manager assigns the driver when validating a request: there is no answer step in the database.
   @override
   Future<List<Map<String, dynamic>>> pendingRequests() async => const [];

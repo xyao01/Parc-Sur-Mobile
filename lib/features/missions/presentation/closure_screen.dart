@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/routes.dart';
 import '../../../core/clock.dart';
 import '../../../core/french_dates.dart';
 import '../../../core/theme/parcsur_colors.dart';
@@ -113,9 +112,9 @@ class _ClosureState extends ConsumerState<_Closure> {
 
   void _home() {
     final id = widget.mission.id;
-    ref.invalidate(missionsProvider);
+    final journey = MissionJourney.of(context)..refresh(ref);
     ref.invalidate(returnDraftProvider(id));
-    context.go(Routes.missions);
+    context.go(journey.home);
   }
 
   @override

@@ -3,6 +3,9 @@ abstract interface class MissionsGateway {
   /// `mes_missions_chauffeur()`: missions of the signed-in driver.
   Future<List<Map<String, dynamic>>> myMissions();
 
+  /// `mes_missions_demandeur()`: missions without driver of the signed-in requester, who drives (Mob-D12).
+  Future<List<Map<String, dynamic>>> myRequesterMissions();
+
   /// Requests waiting for the driver's answer (Mob-C01…C04).
   /// No such step in the database yet: the Supabase gateway returns none.
   Future<List<Map<String, dynamic>>> pendingRequests();

@@ -70,7 +70,10 @@ class RequestDecisionScreen extends StatelessWidget {
             ),
           );
           footer = [
-            ParcPrimaryButton(label: 'Suivre ma mission', onPressed: () => context.push(Routes.requestTracking(r.id))),
+            ParcPrimaryButton(
+              label: 'Suivre ma mission',
+              onPressed: () => context.push(Routes.missionFollowUp(r.id, withDriver: r.withDriver)),
+            ),
             ParcOutlinedButton(label: "Retour à l'accueil", height: 48, onPressed: () => context.go(Routes.requesterHome)),
           ];
         } else if (refused) {

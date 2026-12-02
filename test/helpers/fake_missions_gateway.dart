@@ -82,10 +82,49 @@ List<Map<String, dynamic>> inProgressRows(DateTime now) {
   return [row];
 }
 
+/// D-0156 to Bouaké without driver, shaped like `mes_missions_demandeur()` (Mob-D12): the requester drives.
+/// Departure [departDay] days after [now]'s day at 07:00, return two days later at 18:00.
+List<Map<String, dynamic>> selfDriveRows(DateTime now, {int departDay = 0, Map<String, dynamic>? departureCheck,
+    Map<String, dynamic>? returnCheck}) {
+  final today = DateTime(now.year, now.month, now.day);
+  String at(int day, int h, [int m = 0]) => today.add(Duration(days: day, hours: h, minutes: m)).toUtc().toIso8601String();
+  return [
+    {
+      'id': 'm-156',
+      'numero': 'D-0156',
+      'destination': 'Bouaké',
+      'motif': 'Inspection de dépôts pétroliers',
+      'depart': at(departDay, 7),
+      'retour': at(departDay + 2, 18),
+      'passagers': 1,
+      'demandeur': 'Koffi Ouattara',
+      'vehicule': {'id': 'v-4', 'nom': 'Toyota Prado', 'immatriculation': '3302 EA 01', 'kilometrage': 61452},
+      'controleDepart': departureCheck,
+      'controleRetour': returnCheck,
+      'pleins': <Map<String, dynamic>>[],
+      'incidents': <Map<String, dynamic>>[],
+    },
+  ];
+}
+
 class FakeMissionsGateway implements MissionsGateway {
-  FakeMissionsGateway({this.rows, this.pending, this.fetchError, this.recordError, this.actionError});
+  FakeMissionsGateway({this.rows, this.pending, this.requesterRows, this.fetchError, this.recordError, this.actionError});
 
   List<Map<String, dynamic>>? rows;
+
+  /// `mes_missions_demandeur()`: missions without driver of the signed-in requester.
+  List<Map<String, dynamic>>? requesterRows;
+
+  /// Number of `mes_missions_demandeur` calls.
+  int requesterFetches = 0;
+
+  @override
+  Future<List<Map<String, dynamic>>> myRequesterMissions() async {
+    requesterFetches++;
+    if (fetchError != null) throw fetchError!;
+    return requesterRows ?? const [];
+  }
+
   List<Map<String, dynamic>>? pending;
   Object? fetchError;
   Object? recordError;
@@ -250,5 +289,8 @@ class FakeMissionsGateway implements MissionsGateway {
     rows = [
       for (final r in rows ?? const <Map<String, dynamic>>[]) r['id'] == missionId ? {...r, key: check} : r,
     ];
+    if (requesterRows != null) {
+      requesterRows = [for (final r in requesterRows!) r['id'] == missionId ? {...r, key: check} : r];
+    }
   }
 }

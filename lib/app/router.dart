@@ -20,6 +20,8 @@ import '../features/missions/presentation/driver_home_screen.dart';
 import '../features/missions/presentation/end_check_screen.dart';
 import '../features/missions/presentation/mission_details_screen.dart';
 import '../features/missions/presentation/mission_in_progress_screen.dart';
+import '../features/missions/presentation/mission_loader.dart';
+import '../features/requests/presentation/self_drive_mission_screen.dart';
 import '../features/missions/presentation/new_request_notice_screen.dart';
 import '../features/missions/presentation/planning_screen.dart';
 import '../features/missions/presentation/request_response_screen.dart';
@@ -39,6 +41,8 @@ import '../features/requests/presentation/requester_home_screen.dart';
 import 'routes.dart';
 
 const loginRoute = Routes.login;
+
+Widget _selfDrive(Widget screen) => MissionJourneyScope(journey: MissionJourney.selfDrive, child: screen);
 
 Widget _answerGate(Widget screen) =>
     FeatureGate(enabled: (f) => f.driverRequestAnswer, feature: 'Réponse aux demandes', child: screen);
@@ -114,6 +118,18 @@ GoRouter buildRouter(WidgetRef ref, {String initialLocation = Routes.login}) {
           GoRoute(path: ':id/decision', builder: (_, s) => RequestDecisionScreen(requestId: s.pathParameters['id']!)),
           GoRoute(path: ':id/suivi', builder: (_, s) => RequestTrackingScreen(requestId: s.pathParameters['id']!)),
           GoRoute(path: ':id/fin', builder: (_, s) => RequestEndScreen(requestId: s.pathParameters['id']!)),
+          // D12: mission without driver; the requester does the checks with the driver screens.
+          GoRoute(
+            path: ':id/mission',
+            builder: (_, s) => SelfDriveMissionScreen(requestId: s.pathParameters['id']!),
+            routes: [
+              GoRoute(path: 'preparation', builder: (_, s) => _selfDrive(DeparturePreparationScreen(missionId: s.pathParameters['id']!))),
+              GoRoute(path: 'validation', builder: (_, s) => _selfDrive(DepartureValidationScreen(missionId: s.pathParameters['id']!))),
+              GoRoute(path: 'arrivee', builder: (_, s) => _selfDrive(ArrivalScreen(missionId: s.pathParameters['id']!))),
+              GoRoute(path: 'controle-fin', builder: (_, s) => _selfDrive(EndCheckScreen(missionId: s.pathParameters['id']!))),
+              GoRoute(path: 'cloture', builder: (_, s) => _selfDrive(ClosureScreen(missionId: s.pathParameters['id']!))),
+            ],
+          ),
           GoRoute(
             path: ':id/evaluation',
             builder: (_, s) => FeatureGate(

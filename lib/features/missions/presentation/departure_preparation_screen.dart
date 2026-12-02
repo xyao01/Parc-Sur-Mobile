@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/routes.dart';
 import '../../../core/clock.dart';
 import '../../../core/french_dates.dart';
 import '../../../core/widgets/parc_buttons.dart';
@@ -61,7 +60,7 @@ class _PreparationState extends ConsumerState<_Preparation> {
     }
     _draft.odometerKm = km;
     setState(() => _error = null);
-    context.push(Routes.departureValidation(widget.mission.id));
+    context.push(MissionJourney.of(context).validation(widget.mission.id));
   }
 
   @override

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/routes.dart';
 import '../../../core/theme/parcsur_colors.dart';
 import '../../../core/widgets/parc_buttons.dart';
 import '../../../core/widgets/parc_text_field.dart';
@@ -116,7 +115,10 @@ class _EndCheckState extends ConsumerState<_EndCheck> {
         ],
       ),
       footer: [
-        ParcPrimaryButton(label: 'Continuer vers la clôture', onPressed: () => context.push(Routes.closure(m.id))),
+        ParcPrimaryButton(
+          label: 'Continuer vers la clôture',
+          onPressed: () => context.push(MissionJourney.of(context).closure(m.id)),
+        ),
       ],
     );
   }

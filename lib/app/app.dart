@@ -32,6 +32,7 @@ class _ParcSurAppState extends ConsumerState<ParcSurApp> {
     ref
       ..invalidate(myRequestsProvider)
       ..invalidate(missionsProvider)
+      ..invalidate(requesterMissionsProvider)
       ..invalidate(pendingRequestsProvider)
       ..invalidate(alertsProvider);
   }

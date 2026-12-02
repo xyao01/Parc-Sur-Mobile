@@ -290,7 +290,7 @@ class _InProgressCard extends StatelessWidget {
         side: const BorderSide(color: ParcColors.primary, width: 1.5),
       ),
       child: InkWell(
-        onTap: () => context.push(Routes.requestTracking(r.id)),
+        onTap: () => context.push(Routes.missionFollowUp(r.id, withDriver: r.withDriver)),
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
